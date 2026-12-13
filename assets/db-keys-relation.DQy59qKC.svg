@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="530" viewBox="0 0 920 530" role="img" aria-label="数据库超键、候选键、主键、外键与主非主属性关系图">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b5f82"/>
+    </marker>
+    <filter id="soft-shadow" x="-5%" y="-5%" width="110%" height="112%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#3d1f20" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- 画布背景 -->
+  <rect x="0" y="0" width="920" height="530" rx="16" fill="#fcfaf5" stroke="#e5dccb" stroke-width="1.5"/>
+
+  <!-- 标题 -->
+  <text x="460" y="34" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="18" font-weight="700" fill="#3d1f20">关系数据库中的“键”与属性分类图解</text>
+  <text x="460" y="55" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12.5" fill="#7a5e5f">以学生表 student(学号, 身份证号, 姓名, 年龄, 院系编号) 与院系表 department(院系编号, 院系名) 为例</text>
+
+  <!-- 上半左区：超键 ⊃ 候选键 ⊃ 主键 -->
+  <rect x="24" y="72" width="420" height="252" rx="12" fill="#ffffff" stroke="#e5dccb" stroke-width="1.5" filter="url(#soft-shadow)"/>
+  <text x="42" y="96" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#3d1f20">1. 超键 ⊃ 候选键 ⊃ 主键（唯一标识能力逐层精简）</text>
+
+  <!-- 超键外框 -->
+  <rect x="42" y="110" width="384" height="198" rx="12" fill="#f7f2e8" stroke="#9b7b56" stroke-width="1.8"/>
+  <text x="58" y="131" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="700" fill="#7c5b37">超键（Super Key）：能唯一确定一行（允许有多余字段）</text>
+  <text x="58" y="150" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.5" fill="#6b5134">例：{学号, 姓名}、{学号, 年龄}、{身份证号, 姓名}、{学号}、{身份证号}</text>
+
+  <!-- 候选键中框 -->
+  <rect x="58" y="164" width="352" height="130" rx="10" fill="#ebf4f3" stroke="#2a7f78" stroke-width="1.8"/>
+  <text x="74" y="185" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="700" fill="#2a7f78">候选键（Candidate Key）：最小超键（去掉任一字段就不再唯一）</text>
+
+  <!-- 候选键内的两个集合 -->
+  <rect x="74" y="198" width="166" height="82" rx="8" fill="#fdf1eb" stroke="#cf622c" stroke-width="2"/>
+  <rect x="86" y="206" width="84" height="20" rx="4" fill="#cf622c"/>
+  <text x="128" y="220" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11" font-weight="700" fill="#ffffff">主键 Primary Key</text>
+  <text x="86" y="246" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="13" font-weight="700" fill="#3d1f20">{ 学号 }</text>
+  <text x="86" y="266" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11" fill="#8b4523">从候选中选定 1 个</text>
+
+  <rect x="252" y="198" width="142" height="82" rx="8" fill="#ffffff" stroke="#2a7f78" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="323" y="220" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.5" font-weight="700" fill="#2a7f78">备用候选键</text>
+  <text x="323" y="246" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="13" font-weight="700" fill="#3d1f20">{ 身份证号 }</text>
+  <text x="323" y="266" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11" fill="#4f6d6a">未选为主键但仍唯一</text>
+
+  <!-- 上半右区：主属性 vs 非主属性 -->
+  <rect x="462" y="72" width="434" height="252" rx="12" fill="#ffffff" stroke="#e5dccb" stroke-width="1.5" filter="url(#soft-shadow)"/>
+  <text x="480" y="96" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#3d1f20">2. 主属性 vs 非主属性（看是否属于“任意候选键”）</text>
+
+  <!-- 字段块行 -->
+  <text x="480" y="122" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" font-weight="600" fill="#6b5134">student 表全部 5 个字段：</text>
+
+  <!-- 主属性分组框 -->
+  <rect x="478" y="132" width="174" height="86" rx="8" fill="#fdf1eb" stroke="#cf622c" stroke-width="1.6"/>
+  <text x="565" y="150" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" font-weight="700" fill="#cf622c">主属性（Prime）</text>
+  <rect x="488" y="160" width="66" height="44" rx="6" fill="#cf622c"/>
+  <text x="521" y="180" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">学号</text>
+  <text x="521" y="196" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="10" fill="#ffe9dc">PK</text>
+
+  <rect x="562" y="160" width="80" height="44" rx="6" fill="#e58654"/>
+  <text x="602" y="180" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" font-weight="700" fill="#ffffff">身份证号</text>
+  <text x="602" y="196" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="10" fill="#fff3ec">候选键</text>
+
+  <!-- 非主属性分组框 -->
+  <rect x="662" y="132" width="218" height="86" rx="8" fill="#f3f6f9" stroke="#2b5f82" stroke-width="1.5"/>
+  <text x="771" y="150" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" font-weight="700" fill="#2b5f82">非主属性（Non-prime）</text>
+  <rect x="670" y="160" width="58" height="44" rx="6" fill="#ffffff" stroke="#8aa6ba" stroke-width="1.2"/>
+  <text x="699" y="187" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" font-weight="600" fill="#3d1f20">姓名</text>
+
+  <rect x="734" y="160" width="56" height="44" rx="6" fill="#ffffff" stroke="#8aa6ba" stroke-width="1.2"/>
+  <text x="762" y="187" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" font-weight="600" fill="#3d1f20">年龄</text>
+
+  <rect x="796" y="160" width="76" height="44" rx="6" fill="#ffffff" stroke="#8aa6ba" stroke-width="1.2"/>
+  <text x="834" y="180" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.5" font-weight="600" fill="#3d1f20">院系编号</text>
+  <text x="834" y="196" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="10" fill="#2b5f82">外键 FK</text>
+
+  <!-- 高频坑提醒卡片 -->
+  <rect x="478" y="232" width="402" height="78" rx="8" fill="#fff4f2" stroke="#c04038" stroke-width="1.4"/>
+  <text x="492" y="253" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="700" fill="#c04038">面试高频坑（必记！）</text>
+  <text x="492" y="274" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">1. 主属性包含【所有候选键】中的属性，不只是主键！</text>
+  <text x="492" y="294" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">2. 所以本表中“身份证号”是主属性；外键“院系编号”是非主属性。</text>
+
+  <!-- 下半区：主键与外键引用关系 -->
+  <rect x="24" y="340" width="872" height="170" rx="12" fill="#ffffff" stroke="#e5dccb" stroke-width="1.5" filter="url(#soft-shadow)"/>
+  <text x="42" y="366" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#3d1f20">3. 主键（PK）与外键（FK）的表间引用关系（参照完整性）</text>
+
+  <!-- student 表（子表） -->
+  <rect x="46" y="384" width="310" height="108" rx="8" fill="#fcfaf5" stroke="#3d1f20" stroke-width="1.4"/>
+  <rect x="46" y="384" width="310" height="28" rx="8" fill="#3d1f20"/>
+  <text x="201" y="403" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">student（子表 / 从表）</text>
+  <text x="62" y="432" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• 学号 (PK)  |  1001, 1002, 1003</text>
+  <text x="62" y="454" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• 姓名       |  张三, 李四, 王五</text>
+  <rect x="56" y="462" width="290" height="24" rx="5" fill="#edf3f8" stroke="#2b5f82" stroke-width="1"/>
+  <text x="64" y="478" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" font-weight="700" fill="#2b5f82">• 院系编号 (FK) |  D01, D01, NULL</text>
+
+  <!-- 引用箭头与中间说明 -->
+  <path d="M 358 474 L 548 446" fill="none" stroke="#2b5f82" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+  <rect x="372" y="400" width="168" height="44" rx="6" fill="#edf3f8" stroke="#2b5f82" stroke-width="1"/>
+  <text x="456" y="418" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.5" font-weight="700" fill="#2b5f82">外键 REFERENCES</text>
+  <text x="456" y="435" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11" fill="#3d1f20">允许重复，允许为 NULL</text>
+
+  <!-- department 表（父表） -->
+  <rect x="556" y="384" width="318" height="108" rx="8" fill="#fcfaf5" stroke="#2a7f78" stroke-width="1.6"/>
+  <rect x="556" y="384" width="318" height="28" rx="8" fill="#2a7f78"/>
+  <text x="715" y="403" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">department（父表 / 主表）</text>
+  <rect x="566" y="422" width="298" height="26" rx="5" fill="#fdf1eb" stroke="#cf622c" stroke-width="1.2"/>
+  <text x="574" y="439" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" font-weight="700" fill="#cf622c">• 院系编号 (PK) |  D01, D02</text>
+  <text x="574" y="466" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• 院系名        |  计算机学院, 数学学院</text>
+  <text x="574" y="484" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11" fill="#2a7f78">插入 D99 会被外键拒绝（父表不存在）</text>
+</svg>

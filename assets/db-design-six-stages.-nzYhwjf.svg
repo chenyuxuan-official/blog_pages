@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="470" viewBox="0 0 920 470" role="img" aria-label="数据库设计的六个阶段全流程图">
+  <defs>
+    <marker id="arr-stage" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#cf622c"/>
+    </marker>
+    <filter id="sh-stage" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#3d1f20" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- 画布背景 -->
+  <rect x="0" y="0" width="920" height="470" rx="16" fill="#fcfaf5" stroke="#e5dccb" stroke-width="1.5"/>
+
+  <!-- 标题 -->
+  <text x="460" y="34" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="18" font-weight="700" fill="#3d1f20">数据库设计的六个阶段全流程（从业务需求到上线运维）</text>
+  <text x="460" y="55" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12.5" fill="#7a5e5f">前四个阶段决定了表长什么样、如何存与怎么查；后两个阶段负责真正落地建库与长期维护</text>
+
+  <!-- 第一排：01 -> 02 -> 03 -->
+  <!-- 阶段 01 -->
+  <rect x="24" y="76" width="264" height="162" rx="12" fill="#ffffff" stroke="#2b5f82" stroke-width="1.8" filter="url(#sh-stage)"/>
+  <rect x="24" y="76" width="264" height="36" rx="12" fill="#2b5f82"/>
+  <rect x="24" y="98" width="264" height="14" fill="#2b5f82"/>
+  <text x="156" y="100" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#ffffff">01 需求分析（搞清要什么）</text>
+  <text x="40" y="134" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• 收集 4 维需求：数据/功能/性能/安全</text>
+  <text x="40" y="156" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• 案例：单图(1列) vs 多图(拆图片表)</text>
+  <text x="40" y="178" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" font-weight="700" fill="#2b5f82">核心思想：业务需求决定表结构</text>
+  <rect x="40" y="194" width="232" height="30" rx="6" fill="#edf3f8"/>
+  <text x="156" y="213" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.5" font-weight="600" fill="#2b5f82">产出：需求规格说明书、数据字典</text>
+
+  <!-- 箭头 01 -> 02 -->
+  <line x1="290" y1="157" x2="324" y2="157" stroke="#cf622c" stroke-width="2.4" marker-end="url(#arr-stage)"/>
+
+  <!-- 阶段 02 -->
+  <rect x="328" y="76" width="264" height="162" rx="12" fill="#ffffff" stroke="#2a7f78" stroke-width="1.8" filter="url(#sh-stage)"/>
+  <rect x="328" y="76" width="264" height="36" rx="12" fill="#2a7f78"/>
+  <rect x="328" y="98" width="264" height="14" fill="#2a7f78"/>
+  <text x="460" y="100" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#ffffff">02 概念结构设计（抽象实体）</text>
+  <text x="344" y="134" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• 识别实体（用户/商品/订单）与属性</text>
+  <text x="344" y="156" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• 确定联系：1:1、1:N、M:N（收藏）</text>
+  <text x="344" y="178" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" font-weight="700" fill="#2a7f78">关键点：独立于具体数据库软件</text>
+  <rect x="344" y="194" width="232" height="30" rx="6" fill="#ebf4f3"/>
+  <text x="460" y="213" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.5" font-weight="600" fill="#2a7f78">产出：全局 E-R 图（概念模型）</text>
+
+  <!-- 箭头 02 -> 03 -->
+  <line x1="594" y1="157" x2="628" y2="157" stroke="#cf622c" stroke-width="2.4" marker-end="url(#arr-stage)"/>
+
+  <!-- 阶段 03 -->
+  <rect x="632" y="76" width="264" height="162" rx="12" fill="#ffffff" stroke="#cf622c" stroke-width="1.8" filter="url(#sh-stage)"/>
+  <rect x="632" y="76" width="264" height="36" rx="12" fill="#cf622c"/>
+  <rect x="632" y="98" width="264" height="14" fill="#cf622c"/>
+  <text x="764" y="100" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#ffffff">03 逻辑结构设计（定表结构）</text>
+  <text x="648" y="134" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• E-R 图转关系表 + 1:N / M:N 中间表</text>
+  <text x="648" y="156" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• 范式化（3NF）+ 约束 + 反规范快照</text>
+  <text x="648" y="178" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" font-weight="700" fill="#cf622c">关键点：决定有哪些表、字段和主键</text>
+  <rect x="648" y="194" width="232" height="30" rx="6" fill="#fdf1eb"/>
+  <text x="764" y="213" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.5" font-weight="600" fill="#cf622c">产出：逻辑数据模型、表设计文档</text>
+
+  <!-- 折行连接箭头：03 -> 04 -->
+  <path d="M 764 238 L 764 260 L 156 260 L 156 278" fill="none" stroke="#cf622c" stroke-width="2.4" marker-end="url(#arr-stage)"/>
+
+  <!-- 第二排：04 -> 05 -> 06 -->
+  <!-- 阶段 04 -->
+  <rect x="24" y="284" width="264" height="162" rx="12" fill="#ffffff" stroke="#d9822b" stroke-width="1.8" filter="url(#sh-stage)"/>
+  <rect x="24" y="284" width="264" height="36" rx="12" fill="#d9822b"/>
+  <rect x="24" y="306" width="264" height="14" fill="#d9822b"/>
+  <text x="156" y="308" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#ffffff">04 物理结构设计（提性能/存储）</text>
+  <text x="40" y="342" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• 选存储引擎（如 InnoDB vs MyISAM）</text>
+  <text x="40" y="364" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• 建索引策略 + 分区 + 备份/存储参数</text>
+  <text x="40" y="386" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" font-weight="700" fill="#b86514">关键点：面向具体 DBMS 优化性能</text>
+  <rect x="40" y="402" width="232" height="30" rx="6" fill="#fff7ed"/>
+  <text x="156" y="421" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.5" font-weight="600" fill="#b86514">产出：物理设计方案、索引策略</text>
+
+  <!-- 箭头 04 -> 05 -->
+  <line x1="290" y1="365" x2="324" y2="365" stroke="#cf622c" stroke-width="2.4" marker-end="url(#arr-stage)"/>
+
+  <!-- 阶段 05 -->
+  <rect x="328" y="284" width="264" height="162" rx="12" fill="#ffffff" stroke="#5d5c8a" stroke-width="1.8" filter="url(#sh-stage)"/>
+  <rect x="328" y="284" width="264" height="36" rx="12" fill="#5d5c8a"/>
+  <rect x="328" y="306" width="264" height="14" fill="#5d5c8a"/>
+  <text x="460" y="308" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#ffffff">05 数据库实施（真正建库落地）</text>
+  <text x="344" y="342" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• 编写并执行 DDL 建库、建表、建索引</text>
+  <text x="344" y="364" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• 导入初始化基础数据、调试业务 SQL</text>
+  <text x="344" y="386" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• 配合后端接口开发与功能/压测验证</text>
+  <rect x="344" y="402" width="232" height="30" rx="6" fill="#f2f2f8"/>
+  <text x="460" y="421" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.5" font-weight="600" fill="#5d5c8a">产出：可运行的生产/测试数据库</text>
+
+  <!-- 箭头 05 -> 06 -->
+  <line x1="594" y1="365" x2="628" y2="365" stroke="#cf622c" stroke-width="2.4" marker-end="url(#arr-stage)"/>
+
+  <!-- 阶段 06 -->
+  <rect x="632" y="284" width="264" height="162" rx="12" fill="#ffffff" stroke="#3d1f20" stroke-width="1.8" filter="url(#sh-stage)"/>
+  <rect x="632" y="284" width="264" height="36" rx="12" fill="#3d1f20"/>
+  <rect x="632" y="306" width="264" height="14" fill="#3d1f20"/>
+  <text x="764" y="308" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="14" font-weight="700" fill="#ffffff">06 运行和维护（长期护航）</text>
+  <text x="648" y="342" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• 监控 QPS/连接数、分析慢查询调优</text>
+  <text x="648" y="364" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• 执行定时全量/增量备份与故障恢复</text>
+  <text x="648" y="386" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• 随业务演进做表结构迭代与分库分表</text>
+  <rect x="648" y="402" width="232" height="30" rx="6" fill="#f3efeb"/>
+  <text x="764" y="421" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.5" font-weight="600" fill="#3d1f20">目标：高可用、安全、低延迟稳定运行</text>
+</svg>

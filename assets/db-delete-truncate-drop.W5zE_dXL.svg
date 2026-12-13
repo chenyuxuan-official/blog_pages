@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="440" viewBox="0 0 920 440" role="img" aria-label="DELETE、TRUNCATE 与 DROP 的删除层级及底层原理对比图">
+  <defs>
+    <filter id="sh-del" x="-4%" y="-4%" width="108%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#3d1f20" flood-opacity="0.07"/>
+    </filter>
+  </defs>
+
+  <!-- 画布背景 -->
+  <rect x="0" y="0" width="920" height="440" rx="16" fill="#fcfaf5" stroke="#e5dccb" stroke-width="1.5"/>
+
+  <!-- 标题 -->
+  <text x="460" y="34" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="18" font-weight="700" fill="#3d1f20">DELETE、TRUNCATE 与 DROP 区别图解（笔记本类比）</text>
+  <text x="460" y="55" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12.5" fill="#7a5e5f">核心差异在于“删除层级”：数据行级（DML） vs 表对象重建（DDL） vs 连表彻底销毁（DDL）</text>
+
+  <!-- 卡片 1：DELETE -->
+  <rect x="24" y="74" width="278" height="288" rx="12" fill="#ffffff" stroke="#2a7f78" stroke-width="2" filter="url(#sh-del)"/>
+  <rect x="24" y="74" width="278" height="42" rx="12" fill="#2a7f78"/>
+  <rect x="24" y="102" width="278" height="14" fill="#2a7f78"/>
+  <text x="163" y="101" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="15" font-weight="700" fill="#ffffff">DELETE（DML · 逐行删除）</text>
+
+  <!-- 笔记本类比框 -->
+  <rect x="40" y="128" width="246" height="58" rx="8" fill="#ebf4f3" stroke="#9ec9c4" stroke-width="1.2"/>
+  <text x="163" y="149" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="700" fill="#2a7f78">类比：拿橡皮逐行擦字</text>
+  <text x="163" y="170" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.5" fill="#3d1f20">本子还在，页码编号接着往下写</text>
+
+  <text x="42" y="208" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" font-weight="700" fill="#3d1f20">• 底层动作：逐行标记/删除记录</text>
+  <text x="42" y="232" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• WHERE 条件：支持按条件精准删</text>
+  <text x="42" y="256" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• 事务回滚：支持 ROLLBACK</text>
+  <text x="42" y="280" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• 触发器：会触发 DELETE 触发器</text>
+
+  <rect x="40" y="298" width="246" height="48" rx="7" fill="#f3faf8" stroke="#2a7f78" stroke-width="1.2"/>
+  <text x="52" y="318" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" font-weight="700" fill="#2a7f78">自增计数器：保留原状态！</text>
+  <text x="52" y="336" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.5" fill="#3d1f20">最大 ID=100 全删后再插 → 101</text>
+
+  <!-- 卡片 2：TRUNCATE -->
+  <rect x="321" y="74" width="278" height="288" rx="12" fill="#ffffff" stroke="#cf622c" stroke-width="2" filter="url(#sh-del)"/>
+  <rect x="321" y="74" width="278" height="42" rx="12" fill="#cf622c"/>
+  <rect x="321" y="102" width="278" height="14" fill="#cf622c"/>
+  <text x="460" y="101" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="15" font-weight="700" fill="#ffffff">TRUNCATE（DDL · 重建空表）</text>
+
+  <rect x="337" y="128" width="246" height="58" rx="8" fill="#fdf1eb" stroke="#e8bfa9" stroke-width="1.2"/>
+  <text x="460" y="149" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="700" fill="#cf622c">类比：扔旧本，换同款新空白本</text>
+  <text x="460" y="170" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.5" fill="#3d1f20">格式不变，但整本从第 1 页重新开始</text>
+
+  <text x="339" y="208" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" font-weight="700" fill="#3d1f20">• 底层动作：删旧表后按同结构新建</text>
+  <text x="339" y="232" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• WHERE 条件：不支持（只能全清）</text>
+  <text x="339" y="256" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• 事务回滚：通常隐式提交不可回滚</text>
+  <text x="339" y="280" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• 触发器：不触发行级触发器</text>
+
+  <rect x="337" y="298" width="246" height="48" rx="7" fill="#fff7f2" stroke="#cf622c" stroke-width="1.2"/>
+  <text x="349" y="318" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" font-weight="700" fill="#cf622c">自增计数器：重置归初！</text>
+  <text x="349" y="336" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.5" fill="#3d1f20">全清后再插新行 → 1（注意不是 0）</text>
+
+  <!-- 卡片 3：DROP -->
+  <rect x="618" y="74" width="278" height="288" rx="12" fill="#ffffff" stroke="#c04038" stroke-width="2" filter="url(#sh-del)"/>
+  <rect x="618" y="74" width="278" height="42" rx="12" fill="#c04038"/>
+  <rect x="618" y="102" width="278" height="14" fill="#c04038"/>
+  <text x="757" y="101" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="15" font-weight="700" fill="#ffffff">DROP（DDL · 连表销毁）</text>
+
+  <rect x="634" y="128" width="246" height="58" rx="8" fill="#fff4f2" stroke="#e5b3b0" stroke-width="1.2"/>
+  <text x="757" y="149" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="700" fill="#c04038">类比：连本子直接扔进碎纸机</text>
+  <text x="757" y="170" text-anchor="middle" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.5" fill="#3d1f20">本子没了，再写得先重买（CREATE）</text>
+
+  <text x="636" y="208" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" font-weight="700" fill="#3d1f20">• 底层动作：表结构+数据+索引全删</text>
+  <text x="636" y="232" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• WHERE 条件：不支持（整表删除）</text>
+  <text x="636" y="256" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• 事务回滚：不可回滚（DDL 隐式提交）</text>
+  <text x="636" y="280" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" fill="#3d1f20">• 后续写入：必须重新 CREATE TABLE</text>
+
+  <rect x="634" y="298" width="246" height="48" rx="7" fill="#fff4f2" stroke="#c04038" stroke-width="1.2"/>
+  <text x="646" y="318" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12" font-weight="700" fill="#c04038">影响范围：数据 + 表定义全灭</text>
+  <text x="646" y="336" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="11.5" fill="#3d1f20">释放全部表空间与索引元数据</text>
+
+  <!-- 底部总结条 -->
+  <rect x="24" y="378" width="872" height="44" rx="8" fill="#f7f2e8" stroke="#d8cbb5" stroke-width="1.2"/>
+  <text x="42" y="405" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="700" fill="#3d1f20">执行速度排序：DROP &gt; TRUNCATE &gt; DELETE</text>
+  <line x1="362" y1="388" x2="362" y2="412" stroke="#d8cbb5" stroke-width="1.2"/>
+  <text x="378" y="405" font-family="'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif" font-size="12.5" font-weight="600" fill="#cf622c">高频考点：TRUNCATE 没改字段定义，但底层是删表重建，所以归为 DDL！</text>
+</svg>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>山甫的博客</title>
+    <link>https://shanfu.blog/</link>
+    <description>记录技术学习、项目复盘、生活片段与个人知识整理</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <atom:link href="https://shanfu.blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>数据库基础常见面试题总结</title>
+      <link>https://shanfu.blog/articles/database-basics-interview</link>
+      <guid isPermaLink="true">https://shanfu.blog/articles/database-basics-interview</guid>
+      <description>面向后端面试复习的数据库基础系统整理，涵盖 DB/DBMS/DBS、键与主属性、函数依赖、三大范式与反范式、存储过程、DELETE/TRUNCATE/DROP、数据库设计六阶段及模拟面试实战。
+
+阅读全文：https://shanfu.blog/articles/database-basics-interview</description>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <category>数据库</category>
+    </item>
+    <item>
+      <title>RESTful API 设计与 JSON 知识补充</title>
+      <link>https://shanfu.blog/articles/rest-api-design</link>
+      <guid isPermaLink="true">https://shanfu.blog/articles/rest-api-design</guid>
+      <description>梳理 HTTP 请求方法与幂等性、JSON 语法，并结合用户和订单接口介绍 RESTful API 的设计方式与约束。
+
+阅读全文：https://shanfu.blog/articles/rest-api-design</description>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <category>后端开发</category>
+    </item>
+    <item>
+      <title>数据库表设计：从业务建模到数据完整性</title>
+      <link>https://shanfu.blog/articles/database-table-design</link>
+      <guid isPermaLink="true">https://shanfu.blog/articles/database-table-design</guid>
+      <description>从业务场景出发，梳理数据库表设计中的常见约束、主键、外键、数据安全、删除策略、事务、订单快照与 UUID。
+
+阅读全文：https://shanfu.blog/articles/database-table-design</description>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <category>数据库</category>
+    </item>
+    <item>
+      <title>搭建一个静态博客网站</title>
+      <link>https://shanfu.blog/articles/build-a-static-blog</link>
+      <guid isPermaLink="true">https://shanfu.blog/articles/build-a-static-blog</guid>
+      <description>从工具准备、灵感搜集到 GitHub Pages 发布，记录我搭建个人静态博客的过程与后续计划。
+
+阅读全文：https://shanfu.blog/articles/build-a-static-blog</description>
+      <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
+      <category>博客</category>
+    </item>
+  </channel>
+</rss>
